@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordwell — Dig Deep, Spell Big</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">⛏️ WORDWELL</div>
+    <div class="tagline">Dig deep, spell big — a word game with a shovel</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-label" id="level">Level 1 of 3</span></div>
+    <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="time">2:30</span></div>
+    <div class="stat"><span class="stat-label">Score</span><span class="stat-value"><span id="score">0</span> / <span id="target">120</span></span></div>
+    <div class="stat"><span class="stat-label">Picks</span><span class="stat-value" id="picks">12 ⛏</span></div>
+  </div>
+</header>
+<div class="progress"><div id="progress-fill"></div></div>
+
+<main class="layout">
+  <section class="board-wrap">
+    <div id="board" class="board"></div>
+    <p class="board-note">Click a soil tile to dig it (1 pick). Click revealed letters to spell. Deeper layers hide rarer letters — Gold Seam and Crystal Deep pay a +3 bonus per letter.</p>
+  </section>
+
+  <aside class="panel">
+    <div class="tray-box">
+      <div class="tray-label">Your word</div>
+      <div id="tray" class="tray empty">— pick letters to spell a word —</div>
+      <div class="tray-buttons">
+        <button id="spell" class="btn primary" type="button">SPELL ✓</button>
+        <button id="clear-tray" class="btn" type="button">Clear</button>
+        <button id="reshuffle" class="btn" type="button">Reshuffle (2⛏)</button>
+      </div>
+      <div id="message" class="message"></div>
+    </div>
+
+    <div class="found-box">
+      <h2>Words found</h2>
+      <ul id="found" class="found"></ul>
+      <div class="best-line">Best word: <span id="best">—</span></div>
+    </div>
+
+    <div class="howto-box">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Dig</strong> soil tiles to reveal letters — each dig costs 1 pick.</li>
+        <li><strong>Spell</strong> a word of 3+ letters from revealed tiles. Words pay picks back: +1 per letter, +2 bonus.</li>
+        <li><strong>Score</strong> = letter values × word length. Rare letters (J, X, Q, Z) are worth 8–10.</li>
+        <li><strong>Dig deeper</strong>: Gold Seam and Crystal Deep rows hide rarer letters and pay +3 per letter.</li>
+        <li>Reach the target before the 2:30 timer ends. Three levels — clear all three to strike the Crystal Deep!</li>
+      </ol>
+      <p class="keys">Keys: type letters · Enter to spell · Backspace to undo · R to reshuffle</p>
+    </div>
+    <button id="mute-btn" class="btn small" type="button">🔊 Sound on</button>
+  </aside>
+</main>
+
+<div id="start-overlay" class="overlay">
+  <div class="overlay-card">
+    <h1>⛏️ WORDWELL</h1>
+    <p class="overlay-sub">Dig deep, spell big.</p>
+    <p>Under your feet, letters are buried in six layers of earth — from plain Topsoil down to the Crystal Deep, where the rarest letters hide. Dig tiles open with your picks, spell words with the letters you uncover, and every word pays picks back so you can keep digging. Reach the target score before the clock runs out, three levels deep.</p>
+    <ul class="overlay-rules">
+      <li>⛏️ Dig a tile — 1 pick. Revealed letters stay until you spell with them.</li>
+      <li>🔤 Spell words of 3+ letters. Score = letter values × word length.</li>
+      <li>💎 Deep rows hide rare letters (J, X, Q, Z) and pay +3 per letter.</li>
+      <li>⏱️ 2:30 on the clock, three levels. Clear all three to win.</li>
+    </ul>
+    <button id="start-btn" class="btn primary big" type="button">Start digging</button>
+  </div>
+</div>
+
+<div id="level-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 id="level-title">Level cleared!</h1>
+    <p id="level-body" class="overlay-sub"></p>
+    <button id="level-btn" class="btn primary big" type="button">Dig deeper ↓</button>
+  </div>
+</div>
+
+<div id="end-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 id="end-title">Time's up!</h1>
+    <div id="end-body" class="end-stats"></div>
+    <button id="again-btn" class="btn primary big" type="button">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
